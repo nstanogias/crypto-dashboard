@@ -2,10 +2,10 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import { fetchExchanges } from '../data/exchanges';
+import { Exchange, fetchExchanges } from '../data/exchanges';
 
 export function useExchanges() {
-  return useQuery<unknown[], Error>({
+  return useQuery<Exchange[], Error>({
     queryKey: ['exchanges'],
     queryFn: async () => {
       const data = await fetchExchanges();

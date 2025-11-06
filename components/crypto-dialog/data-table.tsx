@@ -74,24 +74,32 @@ export function CryptoTable({
 
   // When the dialog is opened, and the search state is filled, update the filter input
   useEffect(() => {
-    console.log(search);
     if (search.length > 0 && openTableDialog) {
       table.getColumn('name')?.setFilterValue(search);
     }
-  }, [openTableDialog, search]);
+  }, [openTableDialog, search, table]);
 
   // Download data as CSV
   // Download data as CSV
   const downloadCSV = () => {
     // Extract column names from the first object in data
-    const headers = Object.keys(data[0] || {});
+    const headers = Object.keys(data[0]);
+
+    // Escape CSV values
+    const escapeCSV = (value: unknown): string => {
+      const str = String(value ?? '');
+      if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    };
 
     // Create CSV content
     const csvContent = [
       headers.join(','), // Header row
       ...data.map((item) =>
         headers
-          .map((header) => item[header as keyof typeof item] ?? '')
+          .map((header) => escapeCSV(item[header as keyof typeof item]))
           .join(',')
       ),
     ].join('\n');
@@ -106,6 +114,7 @@ export function CryptoTable({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   return (

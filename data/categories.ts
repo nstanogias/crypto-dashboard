@@ -4,7 +4,7 @@ export async function fetchAllCategories(): Promise<unknown[]> {
   );
 
   if (!response.ok) {
-    throw new Error('Failed to fetch global market data');
+    throw new Error('Failed to fetch categories');
   }
 
   const data = await response.json();

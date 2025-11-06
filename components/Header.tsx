@@ -23,7 +23,12 @@ export function Header() {
   // Derive allCoins from data using useMemo
   const allCoins = useMemo<allCryptosType>(() => {
     if (!data) return [];
-    return allCryptosSchema.parse(data);
+    try {
+      return allCryptosSchema.parse(data);
+    } catch (error) {
+      console.error('Failed to parse crypto data:', error);
+      return [];
+    }
   }, [data]);
 
   return (

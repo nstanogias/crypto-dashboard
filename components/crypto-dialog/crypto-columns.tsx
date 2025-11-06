@@ -89,7 +89,7 @@ export const cryptoColumns: ColumnDef<CryptoData>[] = [
     },
     cell: ({ getValue }) => (
       <pre className='font-medium'>
-        ${parseFloat(getValue() as string).toLocaleString()}
+        ${(getValue() as number).toLocaleString()}
       </pre>
     ), // Cast value to number
   },
@@ -106,7 +106,7 @@ export const cryptoColumns: ColumnDef<CryptoData>[] = [
     },
     cell: ({ getValue }) => (
       <pre className='font-medium'>
-        ${parseFloat(getValue() as string).toLocaleString()}
+        ${(getValue() as number).toLocaleString()}
       </pre>
     ),
   },

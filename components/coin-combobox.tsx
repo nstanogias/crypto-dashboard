@@ -47,6 +47,10 @@ export function CoinCombobox({
   setValue,
 }: CoinComboboxProp) {
   const [open, setOpen] = React.useState<boolean>(false);
+  const selectedCoin = React.useMemo(
+    () => coins?.find((coin) => coin.value === value),
+    [coins, value]
+  );
 
   if (isLoading) {
     return (
@@ -69,20 +73,16 @@ export function CoinCombobox({
         >
           {value ? (
             <div className='flex gap-2 items-center'>
-              {coins?.find((coin) => coin.value === value)?.icon ? (
+              {selectedCoin?.icon ? (
                 <Image
-                  src={
-                    coins.find((coin) => coin.value === value)?.icon as string
-                  }
-                  alt={`${
-                    coins?.find((coin) => coin.value === value)?.label || 'coin'
-                  } icon`}
+                  src={selectedCoin.icon as string}
+                  alt={`${selectedCoin.label || 'coin'} icon`}
                   className='w-5 h-5 mr-2'
                   width={20}
                   height={20}
                 />
               ) : null}
-              <span>{coins?.find((coin) => coin.value === value)?.label}</span>
+              <span>{selectedCoin?.label}</span>
             </div>
           ) : (
             'Select coin...'

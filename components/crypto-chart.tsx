@@ -51,13 +51,14 @@ export function CryptoChart() {
             label: crypto.name as string,
             icon: crypto.image as string,
             price: String(crypto.current_price),
-            change:
-              (crypto.price_change_percentage_24h as number).toFixed(4)[0] !==
-              '-'
-                ? `+${(crypto.price_change_percentage_24h as number).toFixed(
-                    4
-                  )}`
-                : (crypto.price_change_percentage_24h as number).toFixed(4),
+            change: (() => {
+              const rawChange = Number(crypto.price_change_percentage_24h);
+              if (!Number.isFinite(rawChange)) {
+                return 'N/A';
+              }
+              const formatted = rawChange.toFixed(4);
+              return rawChange >= 0 ? `+${formatted}` : formatted;
+            })(),
           };
         }
         return null; // Explicitly return null for invalid entries

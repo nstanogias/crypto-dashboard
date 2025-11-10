@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📊 Crypto Dashboard
 
-## Getting Started
+A modern, real-time cryptocurrency dashboard built with Next.js 16, featuring comprehensive market data, interactive charts, and a sleek dark/light theme interface.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 📈 Real-Time Data
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Live Price Tracking**: Monitor real-time prices for Bitcoin, Ethereum, and Tether
+- **Market Statistics**: View total market cap, trading volume, and market dominance
+- **24-Hour Changes**: Track price movements and percentage changes
+- **Global Market Overview**: Active cryptocurrencies count and market cap fluctuations
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 📊 Data Visualization
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Interactive Charts**: Beautiful Recharts-powered visualizations
+- **Market Table**: Sortable and filterable cryptocurrency listings
+- **Market Highlights**: Top trending coins and market categories
+- **Exchange Information**: Browse and filter cryptocurrency exchanges
 
-## Learn More
+### 🎨 User Interface
 
-To learn more about Next.js, take a look at the following resources:
+- **Dark/Light Theme**: Seamless theme switching with next-themes
+- **Responsive Design**: Fully optimized for desktop and mobile devices
+- **Modern UI Components**: Built with Radix UI and shadcn/ui
+- **Search & Filter**: Advanced search functionality with combobox
+- **Pagination**: Navigate through large datasets efficiently
+- **CSV Export**: Download crypto data for offline analysis
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📦 Getting Started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Prerequisites
 
-## Deploy on Vercel
+- Node.js 18.x or higher
+- npm, yarn, pnpm, or bun
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Clone the repository**
+
+   ```bash
+   git clone <repository-url>
+   cd crypto_dashboard
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   # or
+   bun install
+   ```
+
+3. **Set up environment variables**
+
+   Create a `.env.local` file in the root directory:
+
+   ```env
+   NEXT_PUBLIC_COINGECKO_API_KEY=your_api_key_here
+   ```
+
+   > **Note:** Get your free API key from [CoinGecko](https://www.coingecko.com/en/api)
+
+4. **Run the development server**
+
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   # or
+   pnpm dev
+   # or
+   bun dev
+   ```
+
+5. **Open your browser**
+
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 🔑 API Configuration
+
+This project uses the [CoinGecko API](https://www.coingecko.com/en/api) to fetch cryptocurrency data.
+
+### Endpoints Used:
+
+- `/api/v3/coins/markets` - Market data for cryptocurrencies
+- `/api/v3/global` - Global cryptocurrency market data
+- `/api/v3/coins/categories` - Market categories
+- `/api/v3/exchanges` - Exchange listings
+- `/api/v3/coins/{id}/market_chart` - Historical price data
+
+Built with ❤️ using Next.js and the CoinGecko API

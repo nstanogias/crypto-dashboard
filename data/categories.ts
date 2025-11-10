@@ -1,6 +1,12 @@
 export async function fetchAllCategories(): Promise<unknown[]> {
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_COINGECKO_CATEGORIES_API as string}`
+    `https://api.coingecko.com/api/v3/coins/categories`,
+    {
+      headers: {
+        'x-cg-demo-api-key': process.env
+          .NEXT_PUBLIC_COINGECKO_API_KEY as string,
+      },
+    }
   );
 
   if (!response.ok) {

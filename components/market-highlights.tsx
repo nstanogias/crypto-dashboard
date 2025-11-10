@@ -62,8 +62,6 @@ export function MarketHighlights() {
     );
   }, [allExchanges]);
 
-  console.log(totalPairs);
-
   return (
     <div>
       <Card className='p-6 py-7 space-y-6 shadow-none border-none mt-5'>

@@ -80,8 +80,6 @@ export function CryptoChart() {
     return '';
   }, [selectedCoin]);
 
-  console.log(cryptos);
-
   // Automatically select the first coin when data is available
   useEffect(() => {
     if (comboBoxCoins && comboBoxCoins.length > 0 && !value) {

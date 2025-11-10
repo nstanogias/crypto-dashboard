@@ -3,7 +3,7 @@ import { z } from 'zod';
 const ExchangeSchema = z.object({
   id: z.string(),
   name: z.string(),
-  year_established: z.number().optional(),
+  year_established: z.number().nullable().optional(),
   country: z.string().nullable(),
   description: z.string().nullable(),
   url: z.string(),
@@ -12,14 +12,18 @@ const ExchangeSchema = z.object({
   trust_score: z.number(),
   trust_score_rank: z.number(),
   trade_volume_24h_btc: z.number(),
-  trade_volume_24h_btc_normalized: z.number(),
 });
 
 export type Exchange = z.infer<typeof ExchangeSchema>;
 
 export async function fetchExchanges(): Promise<Exchange[]> {
   try {
-    const response = await fetch('https://api.coingecko.com/api/v3/exchanges');
+    const response = await fetch('https://api.coingecko.com/api/v3/exchanges', {
+      headers: {
+        'x-cg-demo-api-key': process.env
+          .NEXT_PUBLIC_COINGECKO_API_KEY as string,
+      },
+    });
 
     if (!response.ok) {
       throw new Error(`Failed to fetch exchanges: ${response.statusText}`);

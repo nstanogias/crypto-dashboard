@@ -21,7 +21,7 @@ import {
 } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
 
-// import PaginationArea from './pagination/pagination-area';
+import PaginationArea from './pagination/pagination-area';
 import { Button } from '@/components/ui/button';
 import { ChangeEvent, useEffect, useState } from 'react';
 import { CryptoData } from './crypto-columns';
@@ -179,11 +179,11 @@ export function CryptoTable({
           </TableBody>
         </Table>
       </div>
-      {/* <PaginationArea
+      <PaginationArea
         table={table}
         pagination={pagination}
         setPagination={setPagination}
-      /> */}
+      />
     </div>
   );
 }
